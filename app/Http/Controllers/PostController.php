@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Firefly\FilamentBlog\Http\Controllers\PostController as BasePostController;
 use Firefly\FilamentBlog\Models\Post;
 
-class PostController extends BasePostController
+class PostController extends Controller
 {
     public function index(Request $request)
     {

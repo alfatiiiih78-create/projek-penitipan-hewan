@@ -2,13 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\HewanController; // Pastikan ini di-import
-use App\Http\Controllers\KategoriHewanController; // Untuk kategori
-use App\Http\Controllers\TipeKandangController;   // Untuk tipe kandang
+use App\Http\Controllers\HewanController;
+use App\Http\Controllers\KategoriHewanController;
+use App\Http\Controllers\TipeKandangController;
+use App\Http\Controllers\PostController; 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// --- PERUBAHAN DI SINI ---
+// Mengubah dari redirect ke view('welcome') agar landing page muncul
+Route::get('/', [PostController::class,
+    'index'])->name('filamentblog.home');
+// -------------------------
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -24,5 +27,3 @@ Route::middleware('auth')->group(function () {
     Route::resource('kategori', KategoriHewanController::class);
     Route::resource('tipe-kandang', TipeKandangController::class);
 });
-
-// require __DIR__.'/auth.php';
